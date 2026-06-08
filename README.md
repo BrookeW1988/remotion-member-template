@@ -58,23 +58,21 @@ Open Claude Code in this folder and run:
 It reads your screenshots, pulls your colours, matches the card style, works out where
 your face sits, and writes your brand kit. No code for you to touch.
 
-### 5. Make your first video
+### 5. Make your first video — the easy way
 
-```bash
-# put your filmed clip in public/ and name it my-clip.mp4, then:
-npm run dev
+Put your filmed clip in the `public/` folder, name it `my-clip.mp4`, then in Claude Code run:
+
+```
+/new-video
 ```
 
-The studio opens. Edit the four lines at the top of [`src/MyShort.tsx`](src/MyShort.tsx)
-— your hook text, your CTA — and watch the preview update live.
+Tell it your hook and CTA (or let it write them). It sets everything up, shows you a quick
+frame to check the card clears your face, and renders the finished video for you — you never
+open a code file. Every future video is just `/new-video` again.
 
-### 6. Export
-
-```bash
-npm run render
-```
-
-Your video lands in `out/my-short.mp4`. To shrink it for Instagram:
+**Prefer to do it yourself?** You can. Run `npm run dev` to open the studio, edit the four
+lines at the top of [`src/MyShort.tsx`](src/MyShort.tsx), then `npm run render`. Your video
+lands in `out/my-short.mp4`. Shrink it for Instagram with:
 
 ```bash
 bash scripts/compress.sh out/my-short.mp4
@@ -109,6 +107,17 @@ const CTA_AT_SECONDS = 25;                              // when the CTA appears
 - **Soft CTA** — a "save + follow" close for videos without a keyword
 
 All of them read your colours, fonts and safe-zone from your brand kit automatically.
+
+---
+
+## Handy to know
+
+- **Worried a card covers your face?** Run `npm run face-check` — it saves a single frame to
+  `out/face-check.png` so you can eyeball the card position before you render the whole thing.
+  If it's on your face, set `HOOK_POSITION` to `"bottom"` (or just tell `/new-video`).
+- **Your video length sorts itself out.** The finished video automatically matches the length
+  of your clip — a 90-second clip renders in full, a 20-second one won't have black at the end.
+  You don't set this anywhere.
 
 ---
 

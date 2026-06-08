@@ -111,6 +111,7 @@
     background: #fff7f3; border-left: 4px solid var(--coral);
     padding: 12px 16px; border-radius: 8px; font-size: 15px; margin-top: 18px;
   }
+  .note.calm { background: #f1f7f4; border-left-color: var(--teal); }
   .checklist { list-style: none; margin: 16px 0; }
   .checklist li { padding: 10px 0 10px 36px; position: relative; font-size: 17px; border-bottom: 1px solid #f0efe9; }
   .checklist li:before {
@@ -247,60 +248,40 @@ const STEPS = [
   },
   {
     badge: "5",
-    title: "Add your clip & preview",
-    lead: "Drop in the video you filmed, then watch it come together live.",
+    title: "Add your clip",
+    lead: "Drop in the video you actually filmed.",
     body: `
-      <ul class="checklist">
-        <li>Put your filmed clip in the <code class="inline">public</code> folder and name it <code class="inline">my-clip.mp4</code> (replace the placeholder that's there).</li>
-        <li>Back in Terminal, paste this:</li>
-      </ul>
-      <div class="terminal">
-        <button class="copy-btn" onclick="copyText(this,'npm run dev')">copy</button>
-        <span class="prompt">$</span> npm run dev
-      </div>
-      <div class="note">A studio opens in your browser. You'll see your video with your branded card on top. Pick <strong>MyShort</strong> in the sidebar if it's not already showing.</div>
+      <p style="margin-bottom:14px;">Put your filmed clip in the <code class="inline">public</code> folder and name it <code class="inline">my-clip.mp4</code> — replacing the placeholder that's already there.</p>
+      <div class="note calm">Filmed on your iPhone? If it won't play nicely, run <code class="inline">bash scripts/prep-clip.sh</code> and drag your clip onto the line — it'll convert and place it for you.</div>
     `
   },
   {
     badge: "6",
-    title: "Tweak the words (4 lines, that's it)",
-    lead: "Each new video, you change four lines. Nothing else.",
+    title: "Run /new-video — it does the rest",
+    lead: "This is the part people love. You tell it your hook and CTA, and it builds and exports the whole video for you. No code.",
     body: `
-      <p style="margin-bottom:14px;">Open <code class="inline">src/MyShort.tsx</code>. At the top you'll see four clearly-labelled lines:</p>
-      <div class="terminal" style="font-size:13.5px;">
-<span style="color:#888;">// your hook line</span>
-HOOK_TEXT = "the one ai tip\\nnobody tells you"
-<span style="color:#888;">// "top" or "bottom"</span>
-HOOK_POSITION = "top"
-<span style="color:#888;">// a keyword, or null</span>
-CTA_KEYWORD = null
-<span style="color:#888;">// when the CTA shows (seconds)</span>
-CTA_AT_SECONDS = 25
+      <p style="margin-bottom:14px;">In Claude Code, type:</p>
+      <div class="terminal">
+        <button class="copy-btn" onclick="copyText(this,'/new-video')">copy</button>
+        <span class="prompt">&gt;</span> /new-video
       </div>
-      <div class="note">Change the text inside the quotes, save, and the preview updates instantly. If a card covers your face, switch <code class="inline">"top"</code> to <code class="inline">"bottom"</code>.</div>
+      <p style="margin:18px 0;">Tell it your hook (e.g. <em>"the one ai tip nobody tells you"</em>) and your CTA — a keyword to comment, or just "save + follow". Not sure what to say? Ask it to write them.</p>
+      <div class="note">It edits everything for you, shows you a quick frame to check the card isn't on your face, then renders the finished video. You never open a code file.</div>
     `
   },
   {
     badge: "7",
-    title: "Export your video",
-    lead: "Last step. Save it out, ready to post.",
+    title: "Grab your video",
+    lead: "Done. It tells you exactly where the file is.",
     body: `
-      <p style="margin-bottom:8px;">In Terminal, paste:</p>
-      <div class="terminal">
-        <button class="copy-btn" onclick="copyText(this,'npm run render')">copy</button>
-        <span class="prompt">$</span> npm run render
-      </div>
-      <p style="margin:18px 0 8px;">Your finished video lands in the <code class="inline">out</code> folder. To shrink it for Instagram:</p>
-      <div class="terminal">
-        <button class="copy-btn" onclick="copyText(this,'bash scripts/compress.sh out/my-short.mp4')">copy</button>
-        <span class="prompt">$</span> bash scripts/compress.sh out/my-short.mp4
-      </div>
+      <p style="margin-bottom:14px;">Your finished video lands in the <code class="inline">out</code> folder. <code class="inline">/new-video</code> also offers to shrink it for Instagram — say yes and it's ready to post.</p>
+      <div class="note calm"><strong>Next video?</strong> Just run <code class="inline">/new-video</code> again. That's the whole loop from now on.</div>
     `
   },
   {
     badge: "✓",
     title: "You did it.",
-    lead: "That's a branded video overlay, start to finish. Every next video is just: swap the clip, change the 4 lines, render.",
+    lead: "That's a branded video overlay, start to finish. Every next video is just: swap the clip, run /new-video. That's it.",
     body: `
       <div class="note">
         <strong>Want auto-detect?</strong> There's a second path that finds your hook and CTA timing for you automatically. It needs a couple of extra tools — look for the <strong>Auto-Detect Path</strong> lesson when you're ready to level up.
