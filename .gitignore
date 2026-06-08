@@ -1,0 +1,17 @@
+node_modules
+out
+.DS_Store
+.tmp
+
+# The placeholder my-clip.mp4 IS committed so the template previews on a fresh
+# clone. Members replace it with their own clip (same name). Their other clips
+# (.mov, extra .mp4s) stay local.
+public/*.mov
+!public/my-clip.mp4
+
+# Your reference screenshots are yours — don't commit them when you fork
+my-brand/*.png
+my-brand/*.jpg
+my-brand/*.jpeg
+my-brand/text-style/*
+!my-brand/text-style/.gitkeep

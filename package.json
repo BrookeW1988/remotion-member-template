@@ -1,0 +1,27 @@
+{
+  "name": "remotion-member-template",
+  "version": "1.0.0",
+  "description": "Branded vertical-short overlay template. Clone, run /setup to make it yours, render.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "remotion studio",
+    "render": "remotion render MyShort out/my-short.mp4",
+    "upgrade": "remotion upgrade",
+    "lint": "eslint src && tsc"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.457",
+    "@remotion/google-fonts": "^4.0.457",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.457"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.457",
+    "@types/react": "19.2.7",
+    "@types/web": "0.0.166",
+    "eslint": "9.19.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  }
+}
