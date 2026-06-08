@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Auto-Detect Path — Branded Video Overlays</title>
+<style>
+  :root {
+    --teal: #396a6b;
+    --coral: #f17a51;
+    --mint: #97d3b4;
+    --cream: #faf9f7;
+    --ink: #2d2d2d;
+    --soft: #e8e6e0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--cream); color: var(--ink);
+    display: flex; flex-direction: column; min-height: 100vh; line-height: 1.5;
+  }
+  .progress-wrap { background: var(--soft); height: 10px; width: 100%; }
+  .progress-bar { height: 100%; background: var(--teal); width: 0%; transition: width 0.35s ease; border-radius: 0 6px 6px 0; }
+  header { padding: 18px 24px 6px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .kicker { font-size: 14px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--coral); font-weight: 700; }
+  .step-count { font-size: 14px; color: #8a8a82; font-weight: 600; }
+  main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 16px 24px 24px; }
+  .card { background: #fff; border-radius: 24px; box-shadow: 0 12px 40px rgba(0,0,0,0.08); max-width: 680px; width: 100%; padding: 40px 40px 32px; animation: pop 0.4s cubic-bezier(.2,.8,.2,1); }
+  @keyframes pop { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  .badge { display: inline-flex; align-items: center; justify-content: center; width: 54px; height: 54px; border-radius: 16px; background: var(--coral); color: #fff; font-size: 24px; font-weight: 800; margin-bottom: 18px; }
+  h1 { font-size: 30px; line-height: 1.15; margin-bottom: 14px; }
+  .lead { font-size: 18px; color: #4a4a44; margin-bottom: 20px; }
+  .terminal { background: #1e1e1e; color: #e8e8e8; border-radius: 10px; padding: 16px 18px; text-align: left; font-family: "SF Mono", Menlo, monospace; font-size: 15px; line-height: 1.8; position: relative; margin-top: 4px; }
+  .terminal .prompt { color: var(--mint); }
+  .terminal .comment { color: #888; }
+  .copy-btn { position: absolute; top: 10px; right: 10px; background: #3a3a3a; color: #fff; border: none; border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; font-weight: 600; }
+  .copy-btn:hover { background: var(--coral); }
+  .note { background: #fff7f3; border-left: 4px solid var(--coral); padding: 12px 16px; border-radius: 8px; font-size: 15px; margin-top: 18px; }
+  .note.calm { background: #f1f7f4; border-left-color: var(--teal); }
+  footer { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px 28px; gap: 12px; max-width: 760px; margin: 0 auto; width: 100%; }
+  button.nav { font-size: 17px; font-weight: 700; padding: 14px 28px; border-radius: 12px; border: none; cursor: pointer; transition: transform 0.1s ease; }
+  button.nav:active { transform: scale(0.97); }
+  .next { background: var(--teal); color: #fff; box-shadow: 0 6px 18px rgba(57,106,107,0.3); }
+  .next:hover { background: #2e5556; }
+  .back { background: transparent; color: #8a8a82; }
+  .back:disabled { opacity: 0.3; cursor: default; }
+  .done-pill { background: var(--coral); color: #fff; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; display: none; }
+  code.inline { background: var(--soft); padding: 2px 7px; border-radius: 5px; font-family: "SF Mono", Menlo, monospace; font-size: 0.92em; }
+  a { color: var(--teal); font-weight: 600; }
+  .checklist { list-style: none; margin: 16px 0; }
+  .checklist li { padding: 10px 0 10px 36px; position: relative; font-size: 17px; border-bottom: 1px solid #f0efe9; }
+  .checklist li:before { content: ""; position: absolute; left: 8px; top: 16px; width: 12px; height: 12px; border-radius: 50%; background: var(--mint); }
+</style>
+</head>
+<body>
+  <div class="progress-wrap"><div class="progress-bar" id="bar"></div></div>
+  <header>
+    <span class="kicker">Auto-Detect Path</span>
+    <span class="step-count" id="counter"></span>
+  </header>
+  <main><div class="card" id="card"></div></main>
+  <footer>
+    <button class="nav back" id="backBtn" onclick="go(-1)">← Back</button>
+    <span class="done-pill" id="donePill">All done</span>
+    <button class="nav next" id="nextBtn" onclick="go(1)">Start →</button>
+  </footer>
+
+<script>
+const STEPS = [
+  {
+    badge: "▶",
+    title: "Let the template find your hook & CTA for you",
+    lead: "This is the level-up. Instead of you watching the clip back to find your hook line and CTA timing, the template listens to your video and tells you exactly what to type.",
+    body: `
+      <div class="note calm">
+        <strong>Do the Easy Path first.</strong> This path adds the auto-detect step on top. If you haven't branded the template yet, go do that one — then come back here.
+      </div>
+      <p style="margin-top:18px;">It needs two free tools installed once (Whisper + ffmpeg). We'll do that together. Tap <strong>Start →</strong>.</p>
+    `
+  },
+  {
+    badge: "1",
+    title: "Install the two tools (one time only)",
+    lead: "These run entirely on your Mac — no accounts, no cost, nothing leaves your computer.",
+    body: `
+      <p style="margin-bottom:8px;">In Terminal, paste these one at a time. First, the transcriber:</p>
+      <div class="terminal">
+        <button class="copy-btn" onclick="copyText(this,'python3 -m venv ~/whisper-env')">copy</button>
+        <span class="prompt">$</span> python3 -m venv ~/whisper-env
+      </div>
+      <div class="terminal" style="margin-top:10px;">
+        <button class="copy-btn" onclick="copyText(this,'~/whisper-env/bin/pip install openai-whisper')">copy</button>
+        <span class="prompt">$</span> ~/whisper-env/bin/pip install openai-whisper
+      </div>
+      <p style="margin:18px 0 8px;">Then ffmpeg (handles the video):</p>
+      <div class="terminal">
+        <button class="copy-btn" onclick="copyText(this,'brew install ffmpeg')">copy</button>
+        <span class="prompt">$</span> brew install ffmpeg
+      </div>
+      <div class="note">The Whisper install is the slow one — a few minutes. Grab a cuppa. You only ever do this once.</div>
+    `
+  },
+  {
+    badge: "2",
+    title: "Prep your clip",
+    lead: "iPhone video needs a quick once-over so it plays smoothly. This handles it.",
+    body: `
+      <p style="margin-bottom:8px;">Point it at your filmed clip (drag the file in after the command, or type the path):</p>
+      <div class="terminal">
+        <button class="copy-btn" onclick="copyText(this,'bash scripts/prep-clip.sh ')">copy</button>
+        <span class="prompt">$</span> bash scripts/prep-clip.sh <span class="comment">[your clip]</span>
+      </div>
+      <div class="note calm">This drops a ready-to-use copy into <code class="inline">public/my-clip.mp4</code> for you. If your clip is already a normal mp4, you can skip this and just rename it to <code class="inline">my-clip.mp4</code> yourself.</div>
+    `
+  },
+  {
+    badge: "3",
+    title: "Transcribe it",
+    lead: "Now the template listens to your video and writes down every word, with timing.",
+    body: `
+      <div class="terminal">
+        <button class="copy-btn" onclick="copyText(this,'python3 scripts/transcribe.py public/my-clip.mp4')">copy</button>
+        <span class="prompt">$</span> python3 scripts/transcribe.py public/my-clip.mp4
+      </div>
+      <div class="note">Runs offline and free. The first run downloads a small model; after that it's quick.</div>
+    `
+  },
+  {
+    badge: "4",
+    title: "Detect your hook & CTA",
+    lead: "Here's the payoff. It reads the transcript and hands you exactly what to type.",
+    body: `
+      <div class="terminal">
+        <button class="copy-btn" onclick="copyText(this,'python3 scripts/detect_beats.py .tmp/my-clip.json')">copy</button>
+        <span class="prompt">$</span> python3 scripts/detect_beats.py .tmp/my-clip.json
+      </div>
+      <p style="margin:18px 0;">It prints something like:</p>
+      <div class="terminal">
+        <span class="comment">HOOK (sits 0–4s): "there is no right way to use ai"</span><br>
+        <span class="comment">CTA at 100.5s: keyword "STARTER"</span><br>
+        <span style="color:var(--mint);">→ set CTA_KEYWORD = "STARTER" and CTA_AT_SECONDS = 100.5</span>
+      </div>
+    `
+  },
+  {
+    badge: "5",
+    title: "Paste it in & render",
+    lead: "Copy those values straight into your composition, then export.",
+    body: `
+      <ul class="checklist">
+        <li>Open <code class="inline">src/MyShort.tsx</code> and paste the hook + CTA values it gave you into the four lines at the top.</li>
+        <li>Preview with <code class="inline">npm run dev</code> if you want to eyeball it.</li>
+        <li>Export:</li>
+      </ul>
+      <div class="terminal">
+        <button class="copy-btn" onclick="copyText(this,'npm run render')">copy</button>
+        <span class="prompt">$</span> npm run render
+      </div>
+      <div class="note">Same render and compress steps as the Easy Path — you just didn't have to hunt for the timing yourself.</div>
+    `
+  },
+  {
+    badge: "✓",
+    title: "Nicely done.",
+    lead: "You've got the full pipeline now: film, transcribe, auto-detect, render. The template does the fiddly bits so you stay in your zone of genius.",
+    body: `
+      <p style="margin-top:14px;font-size:18px;">Share what you make in the community.</p>
+    `
+  }
+];
+
+let i = 0;
+const card = document.getElementById('card');
+const bar = document.getElementById('bar');
+const counter = document.getElementById('counter');
+const backBtn = document.getElementById('backBtn');
+const nextBtn = document.getElementById('nextBtn');
+const donePill = document.getElementById('donePill');
+const SAVED = "wm-auto-path-step";
+const saved = parseInt(localStorage.getItem(SAVED) || "0", 10);
+if (saved > 0 && saved < STEPS.length) i = saved;
+
+function render() {
+  const s = STEPS[i];
+  card.innerHTML = `<div class="badge">${s.badge}</div><h1>${s.title}</h1><p class="lead">${s.lead}</p>${s.body || ""}`;
+  bar.style.width = (i / (STEPS.length - 1) * 100) + "%";
+  counter.textContent = i === 0 ? "" : "Step " + i + " of " + (STEPS.length - 1);
+  backBtn.disabled = i === 0;
+  nextBtn.textContent = i === 0 ? "Start →" : (i === STEPS.length - 1 ? "Finish" : "Next →");
+  donePill.style.display = i === STEPS.length - 1 ? "inline-block" : "none";
+  localStorage.setItem(SAVED, i);
+  window.scrollTo(0, 0);
+}
+function go(dir) {
+  if (i === STEPS.length - 1 && dir === 1) { localStorage.removeItem(SAVED); i = 0; render(); return; }
+  i = Math.max(0, Math.min(STEPS.length - 1, i + dir));
+  render();
+}
+function copyText(btn, text) {
+  navigator.clipboard.writeText(text).then(() => {
+    const orig = btn.textContent; btn.textContent = "copied ✓";
+    setTimeout(() => btn.textContent = orig, 1200);
+  });
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') go(1);
+  if (e.key === 'ArrowLeft') go(-1);
+});
+render();
+</script>
+</body>
+</html>

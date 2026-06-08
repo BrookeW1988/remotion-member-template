@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Choose Your Path — Branded Video Overlays</title>
+<style>
+  :root { --teal:#396a6b; --coral:#f17a51; --mint:#97d3b4; --cream:#faf9f7; --ink:#2d2d2d; --soft:#e8e6e0; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--cream); color:var(--ink); min-height:100vh; line-height:1.5; display:flex; flex-direction:column; align-items:center; padding:48px 24px; }
+  .intro { max-width:720px; text-align:center; margin-bottom:40px; }
+  .kicker { font-size:14px; letter-spacing:1px; text-transform:uppercase; color:var(--teal); font-weight:700; margin-bottom:14px; }
+  h1 { font-size:38px; line-height:1.1; margin-bottom:16px; }
+  .sub { font-size:19px; color:#4a4a44; }
+  .paths { display:grid; grid-template-columns:1fr 1fr; gap:24px; max-width:840px; width:100%; }
+  @media (max-width:720px){ .paths{ grid-template-columns:1fr; } h1{ font-size:30px; } }
+  .path {
+    background:#fff; border-radius:24px; padding:32px 28px 28px; text-decoration:none; color:inherit;
+    box-shadow:0 10px 36px rgba(0,0,0,0.07); transition:transform .15s ease, box-shadow .15s ease;
+    display:flex; flex-direction:column; border:3px solid transparent;
+  }
+  .path:hover { transform:translateY(-4px); box-shadow:0 18px 48px rgba(0,0,0,0.12); }
+  .path.easy:hover { border-color:var(--coral); }
+  .path.auto:hover { border-color:var(--teal); }
+  .tag { display:inline-block; align-self:flex-start; font-size:13px; font-weight:700; padding:5px 14px; border-radius:999px; margin-bottom:16px; }
+  .easy .tag { background:#fde9e0; color:var(--coral); }
+  .auto .tag { background:#e3eeeb; color:var(--teal); }
+  .path h2 { font-size:24px; margin-bottom:10px; }
+  .path p { font-size:16px; color:#555; margin-bottom:18px; flex:1; }
+  .meta { font-size:14px; color:#999; margin-bottom:16px; }
+  .go { font-weight:700; font-size:17px; display:inline-flex; align-items:center; gap:8px; }
+  .easy .go { color:var(--coral); }
+  .auto .go { color:var(--teal); }
+  .footnote { margin-top:36px; font-size:15px; color:#999; max-width:620px; text-align:center; }
+  .footnote a { color:var(--teal); font-weight:600; }
+</style>
+</head>
+<body>
+  <div class="intro">
+    <div class="kicker">Wright Mode · Video Overlay Template</div>
+    <h1>Choose your path</h1>
+    <p class="sub">Two ways to make a branded video overlay. Pick the one that fits where you're at — you can always come back and try the other.</p>
+  </div>
+
+  <div class="paths">
+    <a class="path easy" href="easy-path.html">
+      <span class="tag">START HERE</span>
+      <h2>The Easy Path</h2>
+      <p>Brand the template with your screenshots, drop in your clip, change 4 lines, render. No extra tools, no hunting for timing. This is the one for most people.</p>
+      <div class="meta">~5–10 min · needs Claude Code</div>
+      <span class="go">Take the Easy Path →</span>
+    </a>
+
+    <a class="path auto" href="auto-detect-path.html">
+      <span class="tag">LEVEL UP</span>
+      <h2>The Auto-Detect Path</h2>
+      <p>Let the template listen to your video and find your hook line + CTA timing for you. A bit more setup once, then it does the fiddly part every time.</p>
+      <div class="meta">~10 min setup once · adds 2 free tools</div>
+      <span class="go">Take the Auto-Detect Path →</span>
+    </a>
+  </div>
+
+  <p class="footnote">
+    Not sure? Take the <strong>Easy Path</strong>. It's everything you need to make great videos.
+    The template lives on <a href="https://github.com/BrookeW1988/remotion-member-template" target="_blank">GitHub</a>.
+  </p>
+</body>
+</html>
